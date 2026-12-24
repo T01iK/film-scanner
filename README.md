@@ -1,5 +1,7 @@
 # Film Scanner
 
+![The app with a black & white negative in the scanner](screenshot.png)
+
 A Mac app for the **SilverCrest SND 3600 B1**, a USB scanner for 35 mm negatives and slides (USB ID `0c45:6353`, Sonix chip).
 
 The program on the scanner's CD needs QTKit and 32-bit code, so it doesn't run on current macOS. The scanner doesn't show up in
@@ -15,9 +17,19 @@ Image Capture either, because it is a USB video device rather than a scanner. Th
 - Rotate, mirror, brightness; saves JPEG or 16-bit TIFF
 - Row of finished scans: click for Quick Look, Cmd-click to select several, right-click to open or delete
 
+## Install
+
+For Macs with Apple silicon, macOS 14 or newer (tested on macOS 27 only).
+
+1. Download the zip from [Releases](https://github.com/T01iK/film-scanner/releases), unpack it and move **Film Scanner** to Applications.
+2. Open it. macOS will refuse, because the app is not notarized by Apple.
+3. Go to System Settings → Privacy & Security, scroll down and click **Open Anyway**. This is needed only once.
+
+If you would rather not do that, or have an Intel Mac, build it yourself.
+
 ## Build
 
-Needs macOS 14 or newer, Xcode or its command line tools, and [Homebrew](https://brew.sh).
+Needs Xcode or its command line tools, and [Homebrew](https://brew.sh).
 
 ```sh
 brew install libusb
@@ -25,8 +37,7 @@ brew install libusb
 open "Film Scanner.app"
 ```
 
-The linker warns that libusb "was built for newer macOS version". That is harmless on the Mac you build on, but the app may then not
-run on an older macOS than that. The app is only signed for local use, so build it yourself rather than copying it to another Mac.
+The linker warns that libusb "was built for newer macOS version". That is expected.
 
 ## Use
 
@@ -76,3 +87,10 @@ Found by watching the device and reading the original software.
   So each colour is matched separately when exposures are joined.
 - The UVC still-picture trigger works but is no faster.
 - 2368 × 1576 is all there is. The original software gets its larger sizes by enlarging.
+
+## Licence
+
+[MIT](LICENSE). The app includes [libusb](https://libusb.info) 1.0.30, unmodified, under the
+[LGPL 2.1](Resources/libusb-LICENSE.txt). To use another version of libusb, install it and run `build.sh`.
+
+This project has nothing to do with SilverCrest or Sonix.
